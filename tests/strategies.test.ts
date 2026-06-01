@@ -26,6 +26,8 @@ describe('buildThumbnailArgs', () => {
         "mjpeg",
         "-q:v",
         "8",
+        "-f",
+        "image2",
         "/tmp/out.jpg.partial",
       ]
     `);

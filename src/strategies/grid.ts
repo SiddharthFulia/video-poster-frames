@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs';
 import type { GridOptions } from '../types/Options.js';
 import type { ExtractResult, ProbeInfo } from '../types/Result.js';
 import { runOrThrow } from '../ffmpeg/run.js';
-import { codecArgs, qualityArgs } from '../ffmpeg/quality.js';
+import { codecArgs, muxerArgs, qualityArgs } from '../ffmpeg/quality.js';
 import {
   commitPartial,
   discardPartial,
@@ -93,6 +93,7 @@ export function buildGridArgs(
     '-an',
     ...codecArgs(format),
     ...qualityArgs(format, opts.quality),
+    ...muxerArgs(format),
     outputPath,
   );
 

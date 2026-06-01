@@ -18,6 +18,15 @@ export function codecArgs(format: OutputFormat): string[] {
   return ['-c:v', 'mjpeg'];
 }
 
+/**
+ * Force the output muxer so ffmpeg doesn't depend on the filename extension —
+ * we write to a `.partial` sibling, which has no recognised extension.
+ */
+export function muxerArgs(format: OutputFormat): string[] {
+  if (format === 'webp') return ['-f', 'webp'];
+  return ['-f', 'image2'];
+}
+
 function clamp(n: number, lo: number, hi: number): number {
   if (n < lo) return lo;
   if (n > hi) return hi;
