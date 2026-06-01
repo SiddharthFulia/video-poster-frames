@@ -1,0 +1,62 @@
+{
+  "name": "video-poster-frames",
+  "version": "0.1.0",
+  "description": "Extract poster frames, NxM thumbnail grids, and scene-change keyframes from any video via ffmpeg. Library + CLI + Express middleware.",
+  "license": "MIT",
+  "author": "Siddharth Fulia",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "vpf": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepare": "npm run build",
+    "fixtures": "node scripts/generate-fixtures.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ffmpeg",
+    "video",
+    "poster",
+    "thumbnail",
+    "keyframe",
+    "scene-detection",
+    "contact-sheet",
+    "express-middleware",
+    "preview",
+    "still-frame"
+  ],
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^20.10.0",
+    "@types/supertest": "^6.0.2",
+    "express": "^5.0.0",
+    "supertest": "^7.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "peerDependencies": {
+    "express": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SiddharthFulia/video-poster-frames.git"
+  }
+}
